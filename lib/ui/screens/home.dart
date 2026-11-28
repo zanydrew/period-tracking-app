@@ -4,6 +4,13 @@ import '../theme/theme.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 
+List<String> icon = [
+  "assets/home.svg",
+   "assets/calender.svg",
+  "assets/profile.svg",
+
+];
+
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -18,10 +25,10 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: BottomNavigationBar(
-        items: const [
-        BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-        BottomNavigationBarItem(icon: Icon(Icons.calendar_today), label: 'Calendar'),
-        BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+        items:  [
+        BottomNavigationBarItem(icon: SvgPicture.asset(icon[0]), label: 'Home'),
+        BottomNavigationBarItem(icon: SvgPicture.asset(icon[1]), label: 'Calendar'),
+        BottomNavigationBarItem(icon: SvgPicture.asset(icon[2]), label: 'Profile'),
       ]),
     );
   }
