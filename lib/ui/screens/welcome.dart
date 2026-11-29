@@ -22,12 +22,9 @@ class WelcomeScreen extends StatelessWidget {
     return Scaffold(
     
     body: Container(
-      height:  double.infinity,
-      width: double.infinity,
       decoration: BoxDecoration(
         gradient: LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
+         begin: AlignmentGeometry.topEnd,
           transform: GradientRotation(90),
           colors: [
          AppTheme.button,
@@ -43,9 +40,8 @@ class WelcomeScreen extends StatelessWidget {
             SvgPicture.asset(logo),
             //logo charector
             Text(title),
-            SizedBox(height: 100,),
-            SvgPicture.asset(pullUp , height: 30, width: 30,),
-            Text("Pull Up")
+            SizedBox(height: 60,),
+            SvgPicture.asset(pullUp , height: 30, width: 10,)
           ],
         ),
       ),

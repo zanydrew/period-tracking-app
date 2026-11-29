@@ -1,0 +1,53 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:period_tracking_app/ui/screens/calendar.dart';
+import 'package:period_tracking_app/ui/screens/profile.dart';
+import 'package:period_tracking_app/ui/widget/buttom_navigation_bar.dart';
+import 'package:period_tracking_app/ui/widget/myAppBar.dart';
+import 'theme/theme.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import './screens/home.dart';
+
+
+List<String> icon = [
+  "assets/home.svg",
+   "assets/calender.svg",
+  "assets/profile.svg",
+
+];
+
+class Mainscreen extends StatefulWidget {
+  const Mainscreen({super.key});
+
+  @override
+  State<Mainscreen> createState() => _MainscreenState();
+}
+
+class _MainscreenState extends State<Mainscreen> {
+   
+  int _selectedIndex =0;
+  
+  Widget _page() {
+    return switch (_selectedIndex) {
+      0 => const HomeScreen(),
+      1 => const CalendarScreen(), 
+      2 => const ProfileScreen(),  
+      _ => const HomeScreen(), 
+    };
+  }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      extendBody: true,
+      appBar: MyAppbar(),
+      body: _page(),
+      bottomNavigationBar:MyNav(
+      selectIndex : _selectedIndex,
+      changeIndex: (newIndex) => setState(() {
+        
+      _selectedIndex = newIndex;
+      }),
+      
+      )
+    );
+  }
+} 

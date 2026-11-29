@@ -16,20 +16,11 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-
-      appBar: MyAppbar(),
-      body: Container(
-        decoration: BoxDecoration(
-          color: AppTheme.background
-        ),
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        items:  [
-        BottomNavigationBarItem(icon: SvgPicture.asset(icon[0]), label: 'Home'),
-        BottomNavigationBarItem(icon: SvgPicture.asset(icon[1]), label: 'Calendar'),
-        BottomNavigationBarItem(icon: SvgPicture.asset(icon[2]), label: 'Profile'),
-      ]),
+    return Container(
+          decoration: BoxDecoration(
+            color: AppTheme.background
+          ),
+      
     );
   }
 } 

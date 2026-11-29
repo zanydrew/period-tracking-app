@@ -3,6 +3,8 @@ import './ui/MyPeriodTrackingApp.dart';
 
 
 void main() {
-  runApp(const MyPeriodTrackingApp());
+  runApp(
+    
+    const MyPeriodTrackingApp());
 }
 
