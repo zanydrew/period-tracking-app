@@ -27,12 +27,12 @@ final ValueChanged<int> changeIndex;
 
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
         child: Container(
           decoration: ShapeDecoration(
             color: Colors.white,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(30)
+              borderRadius: BorderRadius.circular(50)
             ),
             shadows: [
               BoxShadow(
@@ -43,31 +43,23 @@ final ValueChanged<int> changeIndex;
             ],
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(30),
             child: NavigationBar(
-              height: 68, 
+              height: 62, 
               selectedIndex: selectIndex,
               onDestinationSelected: changeIndex,
               backgroundColor: Colors.transparent, 
               labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
               destinations: [
                 NavigationDestination(
-                  icon: SvgPicture.asset(
-                    _icons[0],
-                  ),
-              
+                  icon: SvgPicture.asset(_icons[0],height: 25, width: 25,),
                   label: 'Home',
                 ),
                 NavigationDestination(
-                  icon: SvgPicture.asset(
-                    _icons[1],
-                  ),
-             
+                  icon: SvgPicture.asset(_icons[1],height: 25, width: 25,),
                   label: 'Calendar',
                 ),
-                NavigationDestination( icon: SvgPicture.asset( _icons[2], ),
-             
-                  label: 'Profile',
+                NavigationDestination( icon: SvgPicture.asset( _icons[2],height: 25, width: 25,),
+                label: 'Profile',
                 ),
               ],
             ),
