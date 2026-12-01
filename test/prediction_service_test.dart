@@ -83,7 +83,6 @@ void main() {
 
     test('INVALID: returns null when the profile has no current cycle', () {
       final empty = UserProfile(
-        id: 'p',
         name: 'Test',
         averageCycleLength: 28,
         averagePeriodLength: 5,

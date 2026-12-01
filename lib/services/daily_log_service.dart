@@ -6,11 +6,11 @@ import 'package:period_tracking_app/utils/date_utils.dart';
 
 class DailyLogService {
   final CycleService _cycleService;
-  final DateTime Function() _now;
+  final DateTime _now;
 
-  DailyLogService({CycleService? cycleService, DateTime Function()? clock})
-    : _now = clock ?? DateTime.now,
-      _cycleService = cycleService ?? CycleService(clock: clock);
+  DailyLogService({CycleService? cycleService, DateTime? clock})
+    : _now = clock ?? DateTime.now(),
+      _cycleService = cycleService ?? CycleService();
 
   /// The log of one day, or null.
   DailyLog? getLog(UserProfile profile, DateTime date) {
@@ -39,7 +39,7 @@ class DailyLogService {
     Set<BodySymptom>? bodySymptoms = const {},
   }) {
     final day = dateOnly(date);
-    if (day.isAfter(dateOnly(_now()))) {
+    if (day.isAfter(dateOnly(_now))) {
       throw Exception('You cannot log a day in the future.');
     }
     final cycle = _cycleService.findCycleOnDate(profile, day);

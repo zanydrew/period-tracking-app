@@ -1,7 +1,9 @@
 import 'package:period_tracking_app/models/enums/daily_log_enums.dart';
 
+// also composition relationship to Cycle
+
 class DailyLog {
-  // no need id cus every daily log is already store inside a cycle so no need an id to link back to its cycle
+  // no  id cus every daily log is already store inside a cycle so no need an id to link back to its cycle
   // The date is its identifier
   final DateTime date;
 

@@ -1,5 +1,8 @@
 import 'package:period_tracking_app/models/daily_log.dart';
 import 'package:period_tracking_app/utils/date_utils.dart';
+import 'package:uuid/uuid.dart';
+
+Uuid idGenerator = Uuid();
 
 class Cycle {
   // One menstrual cycle: from the first day of a period to the day before the next period starts.
@@ -24,12 +27,12 @@ class Cycle {
   bool get isPeriodOngoing => periodEndDate == null;
 
   Cycle({
-    required this.id,
     required DateTime startDate,
     this.periodEndEstimated = false,
     DateTime? periodEndDate,
     DateTime? cycleEndDate,
-  }) : startDate = DateTime(startDate.year, startDate.month, startDate.day),
+  }) : id = idGenerator.v4(),
+       startDate = DateTime(startDate.year, startDate.month, startDate.day),
        periodEndDate = periodEndDate == null
            ? null
            : DateTime(

@@ -6,28 +6,13 @@ import 'package:period_tracking_app/utils/date_utils.dart';
 // Pricate fields/methods for other code shouldn’t touch or replace them after construction
 
 class CycleService {
-  // We store Time as Function() instead of just DateTime because
-  // A stored DateTime would be fixed at the moment the service was created.
-  // A function is called each time _now() is used, so the real clock keeps moving, and a test can still return a fixed date.
-
   static const int minCyclesToLearn = 2;
 
   bool usesLearnedAverages(UserProfile profile) =>
       profile.completedCycleCount >= minCyclesToLearn;
 
-  final DateTime Function() _now;
-  final String Function() _newId;
-  DateTime get _today => dateOnly(_now());
-
-  CycleService({DateTime Function()? clock, String Function()? newId})
-    : _now = clock ?? DateTime.now,
-      _newId = newId ?? _defaultId;
-
-  // generated Id
-
-  static int _counter = 0;
-  static String _defaultId() =>
-      'id-${DateTime.now().microsecondsSinceEpoch}-${_counter++}';
+  final DateTime _now = DateTime.now();
+  DateTime get _today => dateOnly(_now);
 
   // Onboarding screen: creates the profile and first cycle.
   // Previous period becomes the current cycle, cycle end date is when user click on the 'cycle end' by their own
@@ -61,7 +46,6 @@ class CycleService {
     }
 
     final profile = UserProfile(
-      id: _newId(),
       name: name.trim(),
       averageCycleLength: cycleLength,
       averagePeriodLength: periodLength,
@@ -70,7 +54,6 @@ class CycleService {
     _addCycle(
       profile,
       Cycle(
-        id: _newId(),
         startDate: start,
         periodEndDate: addDays(start, periodLength - 1),
         periodEndEstimated: true,
@@ -87,7 +70,7 @@ class CycleService {
   // After the start of the current cycle (becasue period is in a cycle)
 
   Cycle startPeriod(UserProfile profile, {DateTime? date}) {
-    final start = dateOnly(date ?? _now());
+    final start = dateOnly(date ?? _now);
     if (start.isAfter(_today)) {
       throw Exception('A period cannot start in the future.');
     }
@@ -98,7 +81,7 @@ class CycleService {
       );
     }
 
-    final next = Cycle(id: _newId(), startDate: start);
+    final next = Cycle(startDate: start);
 
     if (current != null) {
       final dayBefore = addDays(start, -1);
@@ -129,7 +112,7 @@ class CycleService {
   // - a current cycle exists
   // - date (default today) not in the future and not before the period started.
   Cycle endPeriod(UserProfile profile, {DateTime? date}) {
-    final end = dateOnly(date ?? _now());
+    final end = dateOnly(date ?? _now);
     final current = getCurrentCycle(profile);
     if (current == null) {
       throw Exception('There is no cycle in progress.');

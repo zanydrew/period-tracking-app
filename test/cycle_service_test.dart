@@ -211,7 +211,6 @@ void main() {
 
     test('SPECIAL: works on a profile that has no cycle yet', () {
       final empty = UserProfile(
-        id: 'p',
         name: 'Test',
         averageCycleLength: 28,
         averagePeriodLength: 5,
@@ -263,7 +262,6 @@ void main() {
 
     test('INVALID: rejects when there is no cycle in progress', () {
       final empty = UserProfile(
-        id: 'p',
         name: 'Test',
         averageCycleLength: 28,
         averagePeriodLength: 5,

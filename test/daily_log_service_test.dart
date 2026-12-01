@@ -13,10 +13,7 @@ void main() {
 
   setUp(() {
     cycleService = buildCycleService();
-    logService = DailyLogService(
-      cycleService: cycleService,
-      clock: () => fixedToday,
-    );
+    logService = DailyLogService(cycleService: cycleService, clock: fixedToday);
     // older:   1 Oct - 28 Oct
     // current: 29 Oct -> today (20 Nov)
     profile = onboardedProfile(
@@ -141,7 +138,6 @@ void main() {
 
     test('INVALID: rejects logging on a profile with no cycle at all', () {
       final empty = UserProfile(
-        id: 'p',
         name: 'Test',
         averageCycleLength: 28,
         averagePeriodLength: 5,

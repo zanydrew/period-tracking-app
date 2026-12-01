@@ -1,4 +1,9 @@
 import 'package:period_tracking_app/models/cycle.dart';
+import 'package:uuid/uuid.dart';
+
+// composition realationship, one user can have alot of cycle
+
+Uuid idGenerator = Uuid();
 
 class UserProfile {
   final String id;
@@ -19,14 +24,13 @@ class UserProfile {
   bool onboardingCompleted;
 
   UserProfile({
-    required this.id,
     required this.name,
     required this.averageCycleLength,
     required this.averagePeriodLength,
     this.completedCycleCount = 0,
     this.lateReminderEnabled = true,
     this.onboardingCompleted = false,
-  });
+  }) : id = idGenerator.v4();
 
   @override
   String toString() =>
