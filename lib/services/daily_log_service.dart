@@ -1,5 +1,4 @@
 import 'package:period_tracking_app/models/daily_log.dart';
-import 'package:period_tracking_app/models/enums/daily_log_enums.dart';
 import 'package:period_tracking_app/models/user_profile.dart';
 import 'package:period_tracking_app/services/cycle_service.dart';
 import 'package:period_tracking_app/utils/date_utils.dart';
