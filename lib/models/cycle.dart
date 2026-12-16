@@ -7,7 +7,7 @@ class Cycle {
   // One menstrual cycle: from the first day of a period to the day before the next period starts.
   final String id;
   final DateTime startDate;
-  // Last day if bleeding.
+  // Last day of bleeding.
   // null while the period is still ongoing.
   // not null when user click on period end button
   DateTime? periodEndDate;
