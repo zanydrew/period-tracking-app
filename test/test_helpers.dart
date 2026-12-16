@@ -1,35 +1,37 @@
-// Shared helpers for all service tests.
-
 import 'package:flutter_test/flutter_test.dart';
+import 'package:period_tracking_app/models/cycle.dart';
 import 'package:period_tracking_app/models/user_profile.dart';
-import 'package:period_tracking_app/services/cycle_service.dart';
+import 'package:period_tracking_app/utils/date_utils.dart';
 
-/// "Today" for every test. It has a time of day on purpose, to prove that the services only look at the calendar date.
-final DateTime fixedToday = DateTime(2025, 11, 20, 15, 30);
+/// Today at midnight. CycleService reads DateTime.now() itself, so tests
+/// build their dates relative to this instead of hard-coding calendar dates.
+DateTime get today => dateOnly(DateTime.now());
 
-CycleService buildCycleService() {
-  return CycleService();
-}
+/// Midnight [offset] days from today (negative = past).
+DateTime day(int offset) =>
+    DateTime(today.year, today.month, today.day + offset);
 
-/// A profile that finished onboarding (one current cycle that started on lastPeriodStart.
-UserProfile onboardedProfile(
-  CycleService service, {
-  DateTime? lastPeriodStart,
-  int periodLength = 5,
-  int cycleLength = 28,
-}) {
-  return service.completeOnboarding(
-    name: 'Niza',
-    lastPeriodStart: lastPeriodStart ?? DateTime(2025, 11, 1),
-    periodLength: periodLength,
-    cycleLength: cycleLength,
-  );
-}
+UserProfile makeProfile({int cycleLength = 28, int periodLength = 5}) =>
+    UserProfile(
+      name: 'Test',
+      averageCycleLength: cycleLength,
+      averagePeriodLength: periodLength,
+    );
 
-// use for help not repested throw message at fail cases
+/// A finished cycle that started [startOffset] days from today.
+Cycle finishedCycle({
+  required int startOffset,
+  required int cycleLength,
+  required int periodLength,
+  bool periodEndEstimated = false,
+}) => Cycle(
+  startDate: day(startOffset),
+  periodEndDate: day(startOffset + periodLength - 1),
+  cycleEndDate: day(startOffset + cycleLength - 1),
+  periodEndEstimated: periodEndEstimated,
+);
+
+/// Matches an Exception whose message contains [text].
 Matcher throwsMessage(String text) => throwsA(
-  predicate(
-    (Object e) => e.toString().contains(text),
-    'error message contains "$text"',
-  ),
+  isA<Exception>().having((e) => e.toString(), 'message', contains(text)),
 );

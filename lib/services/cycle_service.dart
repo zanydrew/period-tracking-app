@@ -6,6 +6,8 @@ class CycleService {
   final DateTime _now = DateTime.now();
   DateTime get _today => dateOnly(_now);
 
+  static const int maxPeriodDays = 7;
+
   // Lookups
 
   Cycle? findCycleById(UserProfile profile, String id) {
@@ -66,7 +68,7 @@ class CycleService {
       return null;
     }
 
-    if (d < 1 || d > 7) {
+    if (d < 1 || d > maxPeriodDays) {
       return null;
     }
 
@@ -122,7 +124,7 @@ class CycleService {
   // Preconditions: date (default today) not after the start of the current cycle (becasue period is in a cycle)
 
   Cycle startPeriod(UserProfile profile) {
-    final today = dateOnly(_now);
+    final today = _today;
     final current = getCurrentCycle(profile);
     if (current != null && today.isBefore(current.startDate)) {
       throw Exception(
@@ -163,7 +165,7 @@ class CycleService {
       throw Exception('A period cannot end before it started.');
     }
 
-    final estimatedDate = current.startDate.add(Duration(days: 7));
+    final estimatedDate = current.startDate.add(Duration(days: maxPeriodDays));
     if (today.isAfter(estimatedDate)) {
       current.periodEndDate = estimatedDate;
       current.periodEndEstimated = true;
@@ -179,11 +181,12 @@ class CycleService {
     final finished = getFinishedCycles(profile);
     profile.completedCycleCount = finished.length;
 
-    profile.averageCycleLength = calculateAverage(
-      finished
-          .map((c) => getCycleLength(c)!)
-          .toList(), // get the list of cycle lengths in all the finished cycles
-    );
+    final cycleLengths = finished
+        .map((c) => getCycleLength(c)!)
+        .toList(); // get the list of cycle lengths in all the finished cycles
+    if (cycleLengths.isNotEmpty) {
+      profile.averageCycleLength = calculateAverage(cycleLengths);
+    }
 
     // get the list of period lengths in all the finished cycles
     final periodLengths = finished

@@ -11,9 +11,6 @@ class PredictionService {
   PredictionService({CycleService? cycleService})
     : _cycleService = cycleService ?? CycleService();
 
-  /// The prediction never extends further than this from the predicted date.
-  static const int maxExtendDays = 7;
-
   /// predictedStart = current cycle start + average cycle length
   /// predictedEnd   = predictedStart + average period length - 1
   Prediction calculate({
@@ -30,20 +27,9 @@ class PredictionService {
       Duration(days: profile.averagePeriodLength - 1),
     );
 
-    DateTime earliest;
-    DateTime latest;
-
-    earliest = predictedStart.add(Duration(days: -maxExtendDays));
-    latest = predictedStart.add(Duration(days: maxExtendDays));
-
-    // if (earliest.isAfter(predictedStart)) earliest = predictedStart;
-    // if (latest.isBefore(predictedStart)) latest = predictedStart;
-
     return Prediction(
       predictionStart: predictedStart,
       predictionEnd: predictedEnd,
-      earliest: earliest,
-      latest: latest,
     );
   }
 
@@ -55,14 +41,14 @@ class PredictionService {
   }
 
   /// Days until the predicted start; negative when overdue.
-  int daysUntil(Prediction p, DateTime today) =>
+  int daysUntilStart(Prediction p, DateTime today) =>
       daysBetween(today, p.predictionStart);
 
-  bool isOverdue(Prediction p, DateTime today) => daysUntil(p, today) < 0;
+  bool isOverdue(Prediction p, DateTime today) => daysUntilStart(p, today) < 0;
 
   /// Days past the predicted start; 0 if not overdue yet.
   int daysLate(Prediction p, DateTime today) {
-    final d = daysUntil(p, today);
+    final d = daysUntilStart(p, today);
     return d < 0 ? -d : 0;
   }
 }
