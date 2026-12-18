@@ -276,10 +276,11 @@ void main() {
 
     // BUG 1b: starting a period on the same day the cycle began gives the old
     // cycle an end date (yesterday) before its start date.
-    test('throws if the current cycle started today', () {
-      profile.cycles.add(Cycle(startDate: day(0)));
+    test('returns the existing cycle if it already started today', () {
+      final existing = Cycle(startDate: day(0));
+      profile.cycles.add(existing);
 
-      expect(() => service.startPeriod(profile), throwsMessage('after'));
+      expect(service.startPeriod(profile), same(existing));
       expect(profile.cycles, hasLength(1));
     });
   });

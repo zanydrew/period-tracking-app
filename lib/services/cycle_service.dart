@@ -126,6 +126,7 @@ class CycleService {
   Cycle startPeriod(UserProfile profile) {
     final today = _today;
     final current = getCurrentCycle(profile);
+    if (current != null && current.startDate == today) return current;
     if (current != null && today.isBefore(current.startDate)) {
       throw Exception(
         'The new period must start after the current cycle began.',
@@ -135,7 +136,7 @@ class CycleService {
     final newCycle = Cycle(startDate: today);
 
     // close the old cycle
-    if (current != null && current.isPeriodOngoing) {
+    if (current != null) {
       final actualEndDate = today.add(Duration(days: -1));
       // set its end date
       current.cycleEndDate = actualEndDate;
@@ -165,7 +166,9 @@ class CycleService {
       throw Exception('A period cannot end before it started.');
     }
 
-    final estimatedDate = current.startDate.add(Duration(days: maxPeriodDays));
+    final estimatedDate = current.startDate.add(
+      Duration(days: maxPeriodDays - 1),
+    );
     if (today.isAfter(estimatedDate)) {
       current.periodEndDate = estimatedDate;
       current.periodEndEstimated = true;
