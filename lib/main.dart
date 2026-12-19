@@ -1,10 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import './ui/MyPeriodTrackingApp.dart';
 
+import 'ui/myPeriodTrackingApp.dart';
 
 void main() {
-  runApp(
-    
-    const MyPeriodTrackingApp());
+  runApp(const MyPeriodTrackingApp());
 }
-

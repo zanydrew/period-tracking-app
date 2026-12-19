@@ -13,6 +13,7 @@ dependencies:
   cupertino_icons: ^2.0.0
   material_ui: ^1.11.1
   flutter_svg: ^2.5.1
+  table_calendar: ^3.2.0
 
 dev_dependencies:
   flutter_test:
@@ -27,3 +28,7 @@ flutter:
     - assets/logo.svg
     - assets/animation/
     - assets/appBarBg.svg
+  fonts:
+    - family: VarelaRound
+      fonts:
+        - asset: assets/fonts/VarelaRound-Regular.ttf

@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import '../theme/theme.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
+import '../theme/theme.dart';
+
+import 'package:flutter_svg/flutter_svg.dart';
 
 // List<String> images = [
 //   "assets/w4-s2/bird.jpg",
@@ -13,39 +14,36 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 String logo = "assets/logo.svg";
 String pullUp = "assets/pullUp.svg";
+
 class WelcomeScreen extends StatelessWidget {
-  final String title ;
-  const WelcomeScreen({super.key , required this.title});
+  final String title;
+  const WelcomeScreen({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-    
-    body: Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-         begin: AlignmentGeometry.topEnd,
-          transform: GradientRotation(90),
-          colors: [
-         AppTheme.button,
-         AppTheme.background,
-         AppTheme.button
-        ] )
-      ),
-      child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text("Welcome to"),
-            SvgPicture.asset(logo),
-            //logo charector
-            Text(title),
-            SizedBox(height: 60,),
-            SvgPicture.asset(pullUp , height: 30, width: 10,)
-          ],
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: AlignmentGeometry.topEnd,
+            transform: GradientRotation(90),
+            colors: [AppColors.button, AppColors.background, AppColors.button],
+          ),
+        ),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text("Welcome to"),
+              SvgPicture.asset(logo),
+              //logo charector
+              Text(title),
+              SizedBox(height: 60),
+              SvgPicture.asset(pullUp, height: 30, width: 10),
+            ],
+          ),
         ),
       ),
-    ),
     );
   }
 }
