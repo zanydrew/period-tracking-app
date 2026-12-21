@@ -2,9 +2,10 @@ import 'package:period_tracking_app/models/cycle.dart';
 import 'package:period_tracking_app/models/user_profile.dart';
 import 'package:period_tracking_app/utils/date_utils.dart';
 
+enum HistoryRange { all, last3Months, last6Months }
+
 class CycleService {
-  final DateTime _now = DateTime.now();
-  DateTime get _today => dateOnly(_now);
+  final DateTime _today = dateOnly(DateTime.now());
 
   static const int maxPeriodDays = 7;
 
@@ -77,6 +78,33 @@ class CycleService {
 
   void _addCycle(UserProfile profile, Cycle cycle) {
     profile.cycles.add(cycle);
+  }
+
+  List<Cycle> getCycleHistory(UserProfile profile, HistoryRange range) {
+    final dateFilter = historyRange(range);
+    final history = <Cycle>[];
+    for (final cycle in profile.cycles) {
+      final inRangeFilter =
+          dateFilter != null && !cycle.startDate.isBefore(dateFilter);
+      if (cycle.cycleEndDate != null && (dateFilter == null || inRangeFilter)) {
+        history.add(cycle);
+      }
+    }
+
+    return history;
+  }
+
+  // the filter range
+  // if null = all
+  DateTime? historyRange(HistoryRange range) {
+    final now = _today;
+    if (range == HistoryRange.last3Months) {
+      return DateTime(now.year, now.month - 3, now.day);
+    }
+    if (range == HistoryRange.last6Months) {
+      return DateTime(now.year, now.month - 6, now.day);
+    }
+    return null;
   }
 
   // Onboarding screen: creates the profile and first cycle.
@@ -154,7 +182,7 @@ class CycleService {
   // - a current cycle exists
   // - date (default today) not in the future and not before the period started.
   Cycle endPeriod(UserProfile profile) {
-    final today = dateOnly(_now);
+    final today = _today;
     final current = getCurrentCycle(profile);
     if (current == null) {
       throw Exception('There is no cycle in progress.');
@@ -202,8 +230,6 @@ class CycleService {
       profile.averagePeriodLength = calculateAverage(periodLengths);
     }
   }
-
-  // helper function
 
   int calculateAverage(List<int> values) =>
       (values.reduce((a, b) => a + b) / values.length).round();
