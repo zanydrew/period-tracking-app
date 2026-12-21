@@ -28,6 +28,7 @@ flutter:
     - assets/logo.svg
     - assets/animation/
     - assets/appBarBg.svg
+    - assets/arrow_left.svg
   fonts:
     - family: VarelaRound
       fonts:
