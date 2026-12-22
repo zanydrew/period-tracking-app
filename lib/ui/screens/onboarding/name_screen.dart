@@ -1,16 +1,53 @@
 import 'package:flutter/material.dart';
+import 'package:period_tracking_app/models/user_profile.dart';
 import 'package:period_tracking_app/ui/widget/app_button.dart';
 import 'package:period_tracking_app/ui/widget/onboarding/onboarding_scaffold.dart';
 import 'package:period_tracking_app/ui/theme/theme.dart';
 
-class Namescreen extends StatelessWidget {
-  const Namescreen({super.key});
+class NameScreen extends StatefulWidget {
+  final ValueChanged<String> onNext;
+  const NameScreen({super.key, required this.onNext});
+
+  @override
+  State<NameScreen> createState() => _NameScreenState();
+}
+
+class _NameScreenState extends State<NameScreen> {
+  final _nameController = TextEditingController();
+
+  String name = "";
+  bool get isNameValid => name.isNotEmpty;
+
+  // String get messageText => isNameValid ? "" : "Please Enter Your Name";
+
+  // Color get messageColor => isNameValid ? Colors.green : Colors.red;
+
+  void onNameChanged(String newName) {
+    setState(() {
+      name = newName;
+    });
+  }
+
+  void onSubmit() {
+    String name = _nameController.text;
+
+    widget.onNext(name);
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    _nameController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return OnboardingScaffold(
       question: 'What should we call you?',
       content: TextField(
+        controller: _nameController,
+        onChanged: onNameChanged,
         keyboardType: TextInputType.name,
         textAlign: TextAlign.center,
         style: const TextStyle(color: AppColors.textDark),
@@ -33,7 +70,13 @@ class Namescreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomButton: AppButton(text: 'Next', onPressed: () {}),
+      // errorMessage: messageText,
+
+      bottomButton: AppButton(
+        text: 'Next',
+        onPressed: onSubmit,
+        isDisable: !isNameValid,
+      ),
     );
   }
 }

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class AppColors {
   static const Color highlight = Color(0xFFFFBB5C);
@@ -6,6 +6,7 @@ class AppColors {
   static const Color background = Color(0xFFFFEBF2);
   static const Color innerBox = Color(0xFFFFFFFF);
   static const Color textDark = Color(0xFF4A2233);
+  static const Color disable = Color.fromARGB(255, 142, 142, 142);
 }
 
 class AppTextStyles {

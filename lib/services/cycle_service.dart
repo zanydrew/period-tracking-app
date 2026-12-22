@@ -5,6 +5,7 @@ import 'package:period_tracking_app/utils/date_utils.dart';
 enum HistoryRange { all, last3Months, last6Months }
 
 class CycleService {
+  UserProfile? profile;
   final DateTime _today = dateOnly(DateTime.now());
 
   static const int maxPeriodDays = 7;

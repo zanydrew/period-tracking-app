@@ -1,8 +1,10 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
+import 'package:period_tracking_app/services/cycle_service.dart';
 import 'package:period_tracking_app/ui/screens/calendar.dart';
+import 'package:period_tracking_app/ui/screens/onboarding/name_screen.dart';
 import 'package:period_tracking_app/ui/screens/profile_screen.dart';
 import 'package:period_tracking_app/ui/widget/buttom_navigation_bar.dart';
-import 'package:period_tracking_app/ui/widget/myAppBar.dart';
+import 'package:period_tracking_app/ui/widget/my_app_bar.dart';
 
 import 'theme/theme.dart';
 
@@ -17,7 +19,8 @@ List<String> icon = [
 ];
 
 class Mainscreen extends StatefulWidget {
-  const Mainscreen({super.key});
+  final CycleService cycleService;
+  const Mainscreen({super.key, required this.cycleService});
 
   @override
   State<Mainscreen> createState() => _MainscreenState();

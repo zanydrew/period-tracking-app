@@ -9,6 +9,8 @@ class OnboardingScaffold extends StatelessWidget {
   final Widget bottomButton;
   final bool showBackButton;
   final Widget? doneButton;
+  final String? errorMessage;
+  final VoidCallback? onBack;
 
   const OnboardingScaffold({
     super.key,
@@ -17,6 +19,8 @@ class OnboardingScaffold extends StatelessWidget {
     required this.bottomButton,
     this.showBackButton = false,
     this.doneButton,
+    this.errorMessage,
+    this.onBack,
   });
 
   @override
@@ -38,7 +42,7 @@ class OnboardingScaffold extends StatelessWidget {
 
         leading: showBackButton
             ? IconButton(
-                onPressed: () => Navigator.of(context).pop(),
+                onPressed: onBack,
                 icon: SvgPicture.asset(
                   'assets/arrow_left.svg',
                   height: 18,
@@ -80,6 +84,7 @@ class OnboardingScaffold extends StatelessWidget {
                     const SizedBox(height: 40),
 
                     content,
+                    if (errorMessage != null) Text(errorMessage!),
 
                     const Spacer(),
                     bottomButton,

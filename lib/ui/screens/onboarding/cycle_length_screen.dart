@@ -4,7 +4,13 @@ import 'package:period_tracking_app/ui/widget/app_button.dart';
 import 'package:period_tracking_app/ui/widget/onboarding/onboarding_scaffold.dart';
 
 class CycleLengthScreen extends StatefulWidget {
-  const CycleLengthScreen({super.key});
+  final ValueChanged<int> onNext;
+  final VoidCallback onBack;
+  const CycleLengthScreen({
+    super.key,
+    required this.onNext,
+    required this.onBack,
+  });
 
   @override
   State<CycleLengthScreen> createState() => _CycleLengthScreenState();
@@ -21,6 +27,10 @@ class _CycleLengthScreenState extends State<CycleLengthScreen> {
 
   // The currently chosen value, update when user scrolls
   int _selectedDays = 30;
+
+  void onSubmit() {
+    widget.onNext(_selectedDays);
+  }
 
   @override
   void initState() {
@@ -41,8 +51,9 @@ class _CycleLengthScreenState extends State<CycleLengthScreen> {
   @override
   Widget build(BuildContext context) {
     return OnboardingScaffold(
-      question: 'How Long is your cycle?',
+      question: 'How long is your cycle?',
       showBackButton: true,
+      onBack: widget.onBack,
       content: SizedBox(
         height: 250,
         child: ListWheelScrollView.useDelegate(
@@ -85,7 +96,7 @@ class _CycleLengthScreenState extends State<CycleLengthScreen> {
           ),
         ),
       ),
-      bottomButton: AppButton(text: 'Next', onPressed: () {}),
+      bottomButton: AppButton(text: 'Done', onPressed: onSubmit),
     );
   }
 }
