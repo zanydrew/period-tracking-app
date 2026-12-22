@@ -2,7 +2,15 @@ import 'package:period_tracking_app/models/cycle.dart';
 import 'package:period_tracking_app/models/user_profile.dart';
 import 'package:period_tracking_app/utils/date_utils.dart';
 
-enum HistoryRange { all, last3Months, last6Months }
+enum HistoryRange {
+  all('All'),
+  last3Months('Last 3 months'),
+  last6Months('Last 6 months');
+
+  final String label;
+
+  const HistoryRange(this.label);
+}
 
 class CycleService {
   UserProfile? profile;
@@ -137,7 +145,7 @@ class CycleService {
     }
 
     final profile = UserProfile(
-      name: name.trim(),
+      name: name,
       averageCycleLength: cycleLength,
       averagePeriodLength: periodLength,
       onboardingCompleted: true,

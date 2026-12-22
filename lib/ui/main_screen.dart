@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:period_tracking_app/services/cycle_service.dart';
-import 'package:period_tracking_app/ui/screens/calendar.dart';
 import 'package:period_tracking_app/ui/screens/onboarding/name_screen.dart';
 import 'package:period_tracking_app/ui/screens/profile_screen.dart';
 import 'package:period_tracking_app/ui/widget/buttom_navigation_bar.dart';
@@ -32,8 +31,7 @@ class _MainscreenState extends State<Mainscreen> {
   Widget _page() {
     return switch (_selectedIndex) {
       0 => const HomeScreen(),
-      1 => const CalendarScreen(),
-      2 => const ProfileScreen(),
+      1 => const ProfileScreen(),
       _ => const HomeScreen(),
     };
   }

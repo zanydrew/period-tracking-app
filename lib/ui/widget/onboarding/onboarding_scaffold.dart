@@ -8,7 +8,6 @@ class OnboardingScaffold extends StatelessWidget {
   final Widget content;
   final Widget bottomButton;
   final bool showBackButton;
-  final Widget? doneButton;
   final String? errorMessage;
   final VoidCallback? onBack;
 
@@ -18,7 +17,6 @@ class OnboardingScaffold extends StatelessWidget {
     required this.content,
     required this.bottomButton,
     this.showBackButton = false,
-    this.doneButton,
     this.errorMessage,
     this.onBack,
   });
@@ -57,7 +55,6 @@ class OnboardingScaffold extends StatelessWidget {
                 ),
               )
             : null,
-        actions: [if (doneButton != null) doneButton!],
       ),
       body: Center(
         child: Column(
@@ -71,13 +68,13 @@ class OnboardingScaffold extends StatelessWidget {
               child: Container(
                 width: double.infinity,
                 padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(25),
-                    topRight: Radius.circular(25),
-                  ),
-                  border: Border.all(color: AppColors.highlight),
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(35)),
+                  boxShadow: [
+                    BoxShadow(color: AppColors.button, offset: Offset(0, -7)),
+                    BoxShadow(color: Color(0xFFFBEF8A), offset: Offset(0, -5)),
+                  ],
                 ),
                 child: Column(
                   children: [

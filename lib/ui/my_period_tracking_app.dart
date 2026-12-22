@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:period_tracking_app/services/cycle_service.dart';
 import 'package:period_tracking_app/ui/main_screen.dart';
+import 'package:period_tracking_app/ui/screens/cycle_history_screen.dart';
 import 'package:period_tracking_app/ui/screens/onboarding/name_screen.dart';
 import 'package:period_tracking_app/ui/screens/onboarding/onboarding_flow.dart';
 import 'package:period_tracking_app/ui/widget/my_app_bar.dart';
@@ -12,19 +13,26 @@ class MyPeriodTrackingApp extends StatelessWidget {
   final CycleService cycleService;
   const MyPeriodTrackingApp({super.key, required this.cycleService});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Period Tracking App',
 
-      home: PageView(
-        scrollDirection: Axis.vertical,
-        children: [
-          // WelcomeScreen(title: "Your Sweetest Cycle Companion"),
-          OnboardingFlow(cycleService: cycleService),
-        ],
-      ),
+      home: cycleService.profile == null
+          ? PageView(
+              scrollDirection: Axis.vertical,
+              children: [
+                CycleHistoryScreen(cycleService: cycleService),
+                OnboardingFlow(cycleService: cycleService),
+              ],
+            )
+          : PageView(
+              scrollDirection: Axis.vertical,
+              children: [
+                const WelcomeScreen(isPullup: false),
+                Mainscreen(cycleService: cycleService),
+              ],
+            ),
     );
   }
 }
