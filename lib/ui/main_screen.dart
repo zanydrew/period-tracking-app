@@ -28,21 +28,23 @@ class Mainscreen extends StatefulWidget {
 class _MainscreenState extends State<Mainscreen> {
   int _selectedIndex = 0;
 
-  Widget _page() {
-    return switch (_selectedIndex) {
-      0 => const HomeScreen(),
-      1 => const ProfileScreen(),
-      _ => const HomeScreen(),
-    };
-  }
+  // Widget _page() {
+  //   return switch (_selectedIndex) {
+  //     0 => const HomeScreen(),
+  //     1 => const ProfileScreen(cycleService: widget.cycleService),
+  //     _ => const HomeScreen(),
+  //   };
+  // }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
       extendBody: true,
-      appBar: MyAppbar(),
-      body: _page(),
+      // appBar: MyAppbar(),
+      body: _selectedIndex == 0
+          ? const HomeScreen()
+          : ProfileScreen(cycleService: widget.cycleService),
       bottomNavigationBar: MyNav(
         selectIndex: _selectedIndex,
         changeIndex: (newIndex) => setState(() {

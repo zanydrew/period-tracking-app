@@ -12,48 +12,48 @@ import 'ui/my_period_tracking_app.dart';
 void main() {
   final CycleService cycleService = CycleService();
 
-  UserProfile profile = UserProfile(
-    name: 'Test',
-    averageCycleLength: 29,
-    averagePeriodLength: 5,
-  );
+  // UserProfile profile = UserProfile(
+  //   name: 'Test',
+  //   averageCycleLength: 29,
+  //   averagePeriodLength: 5,
+  // );
 
-  profile.cycles.addAll([
-    Cycle(
-      startDate: DateTime(2026, 6, 1),
-      periodEndDate: DateTime(2026, 6, 5),
-      cycleEndDate: DateTime(2026, 6, 28),
-    ),
-    Cycle(
-      startDate: DateTime(2026, 6, 29),
-      periodEndDate: DateTime(2026, 7, 3),
-      cycleEndDate: DateTime(2026, 7, 28),
-    ),
-    Cycle(
-      startDate: DateTime(2026, 7, 29),
-      periodEndDate: DateTime(2026, 8, 3),
-      cycleEndDate: DateTime(2026, 8, 25),
-    ),
-    Cycle(
-      startDate: DateTime(2026, 8, 26),
-      periodEndDate: DateTime(2026, 8, 30),
-      cycleEndDate: DateTime(2026, 9, 26),
-    ),
-    Cycle(
-      startDate: DateTime(2026, 9, 27),
-      periodEndDate: DateTime(2026, 10, 1),
-      cycleEndDate: DateTime(2026, 10, 24),
-    ),
-    Cycle(
-      startDate: DateTime(2026, 10, 25),
-      periodEndDate: DateTime(2026, 10, 30),
-      cycleEndDate: DateTime(2026, 11, 23),
-    ),
-  ]);
+  // profile.cycles.addAll([
+  //   Cycle(
+  //     startDate: DateTime(2026, 6, 1),
+  //     periodEndDate: DateTime(2026, 6, 5),
+  //     cycleEndDate: DateTime(2026, 6, 28),
+  //   ),
+  //   Cycle(
+  //     startDate: DateTime(2026, 6, 29),
+  //     periodEndDate: DateTime(2026, 7, 3),
+  //     cycleEndDate: DateTime(2026, 7, 28),
+  //   ),
+  //   Cycle(
+  //     startDate: DateTime(2026, 7, 29),
+  //     periodEndDate: DateTime(2026, 8, 3),
+  //     cycleEndDate: DateTime(2026, 8, 25),
+  //   ),
+  //   Cycle(
+  //     startDate: DateTime(2026, 8, 26),
+  //     periodEndDate: DateTime(2026, 8, 30),
+  //     cycleEndDate: DateTime(2026, 9, 26),
+  //   ),
+  //   Cycle(
+  //     startDate: DateTime(2026, 9, 27),
+  //     periodEndDate: DateTime(2026, 10, 1),
+  //     cycleEndDate: DateTime(2026, 10, 24),
+  //   ),
+  //   Cycle(
+  //     startDate: DateTime(2026, 10, 25),
+  //     periodEndDate: DateTime(2026, 10, 30),
+  //     cycleEndDate: DateTime(2026, 11, 23),
+  //   ),
+  // ]);
 
-  cycleService.profile = profile;
+  // cycleService.profile = profile;
 
-  runApp(MaterialApp(home: CycleHistoryScreen(cycleService: cycleService)));
+  // runApp(MaterialApp(home: CycleHistoryScreen(cycleService: cycleService)));
 
-  // runApp(MyPeriodTrackingApp(cycleService: cycleService));
+  runApp(MyPeriodTrackingApp(cycleService: cycleService));
 }

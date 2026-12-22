@@ -22,7 +22,8 @@ class MyPeriodTrackingApp extends StatelessWidget {
           ? PageView(
               scrollDirection: Axis.vertical,
               children: [
-                CycleHistoryScreen(cycleService: cycleService),
+                // CycleHistoryScreen(cycleService: cycleService),
+                const WelcomeScreen(isPullup: false),
                 OnboardingFlow(cycleService: cycleService),
               ],
             )
