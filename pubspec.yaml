@@ -28,6 +28,12 @@ flutter:
     - assets/
     - assets/logo.svg
     - assets/animation/
+    - assets/menstrualLogs/
+    - assets/menstrualLogs/bloodColor/
+    - assets/menstrualLogs/bloodFlow/
+    - assets/menstrualLogs/body/
+    - assets/menstrualLogs/menstrualCramps/
+    - assets/menstrualLogs/mood/
     - assets/appBarBg.svg
     - assets/arrow_left.svg
   fonts:

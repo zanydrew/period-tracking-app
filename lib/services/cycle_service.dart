@@ -47,8 +47,8 @@ class CycleService {
       ? null
       : daysBetween(c.startDate, c.cycleEndDate!) + 1;
 
-  Cycle? getCurrentCycle(UserProfile profile) {
-    for (final c in profile.cycles) {
+  Cycle? getCurrentCycle(UserProfile? profile) {
+    for (final c in profile!.cycles) {
       if (c.isCurrent) return c;
     }
     return null;

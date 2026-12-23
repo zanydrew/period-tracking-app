@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:period_tracking_app/models/user_profile.dart';
+// import 'package:period_tracking_app/models/user_profile.dart';
 import 'package:period_tracking_app/ui/widget/app_button.dart';
 import 'package:period_tracking_app/ui/widget/onboarding/onboarding_scaffold.dart';
 import 'package:period_tracking_app/ui/theme/theme.dart';
@@ -36,7 +36,6 @@ class _NameScreenState extends State<NameScreen> {
 
   @override
   void dispose() {
-    // TODO: implement dispose
     _nameController.dispose();
     super.dispose();
   }

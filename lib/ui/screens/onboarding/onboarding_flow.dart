@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:period_tracking_app/services/cycle_service.dart';
+import 'package:period_tracking_app/services/daily_log_service.dart';
 import 'package:period_tracking_app/ui/main_screen.dart';
 
 import 'name_screen.dart';
@@ -8,9 +9,10 @@ import 'cycle_length_screen.dart';
 import 'period_length_screen.dart';
 
 class OnboardingFlow extends StatefulWidget {
-  const OnboardingFlow({super.key, required this.cycleService});
+  const OnboardingFlow({super.key, required this.cycleService , required this.logService});
 
   final CycleService cycleService;
+  final DailyLogService logService;
 
   @override
   State<OnboardingFlow> createState() => _OnboardingFlowState();
@@ -36,7 +38,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (context) => Mainscreen(cycleService: widget.cycleService),
+        builder: (context) => Mainscreen(cycleService: widget.cycleService , dailylogService:widget.logService ,),
       ),
     );
   }

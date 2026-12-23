@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:period_tracking_app/models/user_profile.dart';
 import 'package:period_tracking_app/services/cycle_service.dart';
 import 'package:period_tracking_app/models/cycle.dart';
+import 'package:period_tracking_app/services/daily_log_service.dart';
 import 'package:period_tracking_app/ui/main_screen.dart';
 import 'package:period_tracking_app/ui/screens/cycle_history_screen.dart';
 import 'package:period_tracking_app/ui/screens/onboarding/onboarding_flow.dart';
@@ -11,7 +12,7 @@ import 'ui/my_period_tracking_app.dart';
 
 void main() {
   final CycleService cycleService = CycleService();
-
+  final DailyLogService logService = DailyLogService();
   // UserProfile profile = UserProfile(
   //   name: 'Test',
   //   averageCycleLength: 29,
@@ -55,5 +56,5 @@ void main() {
 
   // runApp(MaterialApp(home: CycleHistoryScreen(cycleService: cycleService)));
 
-  runApp(MyPeriodTrackingApp(cycleService: cycleService));
+  runApp(MyPeriodTrackingApp(cycleService: cycleService , dailylogService :logService ));
 }
