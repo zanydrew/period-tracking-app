@@ -17,7 +17,6 @@ final ValueChanged<int> changeIndex;
 
   static const List<String> _icons = [
     'assets/home.svg',
-    'assets/calender.svg',
     'assets/profile.svg',
   ];
 
@@ -54,11 +53,7 @@ final ValueChanged<int> changeIndex;
                   icon: SvgPicture.asset(_icons[0],height: 25, width: 25,),
                   label: 'Home',
                 ),
-                NavigationDestination(
-                  icon: SvgPicture.asset(_icons[1],height: 25, width: 25,),
-                  label: 'Calendar',
-                ),
-                NavigationDestination( icon: SvgPicture.asset( _icons[2],height: 25, width: 25,),
+                NavigationDestination( icon: SvgPicture.asset( _icons[1],height: 25, width: 25,),
                 label: 'Profile',
                 ),
               ],

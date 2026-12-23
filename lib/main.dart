@@ -1,7 +1,13 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:period_tracking_app/ui/MyPeriodTrackingApp.dart';
+import 'package:period_tracking_app/ui/main_Screen.dart';
 
-import 'ui/myPeriodTrackingApp.dart';
 
 void main() {
-  runApp(const MyPeriodTrackingApp());
+  runApp(
+    MaterialApp(
+      showSemanticsDebugger: false,
+      home:MyPeriodTrackingApp(),
+    )
+  );
 }

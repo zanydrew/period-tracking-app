@@ -3,6 +3,13 @@ import 'package:period_tracking_app/models/user_profile.dart';
 import 'package:period_tracking_app/services/cycle_service.dart';
 import 'package:period_tracking_app/utils/date_utils.dart';
 
+
+//getLog
+//
+
+
+
+
 class DailyLogService {
   final CycleService _cycleService;
   final DateTime _now;

@@ -8,7 +8,7 @@ Uuid idGenerator = Uuid();
 class UserProfile {
   final String id;
   final String name;
-  final List<Cycle> cycles = [];
+   List<Cycle>? cycles;
 
   // Onboarding answer at first, replaced by the average when calculated in CycleService
   int averageCycleLength;
@@ -27,6 +27,7 @@ class UserProfile {
     required this.name,
     required this.averageCycleLength,
     required this.averagePeriodLength,
+     this.cycles,
     this.completedCycleCount = 0,
     this.lateReminderEnabled = true,
     this.onboardingCompleted = false,
@@ -35,5 +36,5 @@ class UserProfile {
   @override
   String toString() =>
       'UserProfile id: $id, name: $name, cycle: $averageCycleLength, '
-      'period: $averagePeriodLength, cycles: ${cycles.length}';
+      'period: $averagePeriodLength, cycles: ${cycles?.length}';
 }

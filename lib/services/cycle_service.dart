@@ -1,8 +1,35 @@
 import 'package:period_tracking_app/models/cycle.dart';
 import 'package:period_tracking_app/models/user_profile.dart';
 import 'package:period_tracking_app/utils/date_utils.dart';
+import '../data/cycles.dart';
+
+//findCycleById
+//findCycleOnDate
+
+//getPeriodLength
+//getCycleLength
+
+//getCurrentCycle
+//getFinishedCycles
+
+//getDayOfCycle
+//getCurrentCycle
+//getFinishedCycles
+//getDayOfCycle
+//getDayOfPeriod
+
+
+
+
+
+
 
 class CycleService {
+
+ 
+
+
+
   final DateTime _now = DateTime.now();
   DateTime get _today => dateOnly(_now);
 
@@ -11,14 +38,14 @@ class CycleService {
   // Lookups
 
   Cycle? findCycleById(UserProfile profile, String id) {
-    for (final c in profile.cycles) {
+    for (final c in profile.cycles!) {
       if (c.id == id) return c;
     }
     return null;
   }
 
   Cycle? findCycleOnDate(UserProfile profile, DateTime date) {
-    for (final c in profile.cycles) {
+    for (final c in profile.cycles!) {
       if (!dateOnly(date).isBefore(c.startDate) &&
           (c.cycleEndDate == null ||
               !dateOnly(date).isAfter(c.cycleEndDate!))) {
@@ -38,7 +65,7 @@ class CycleService {
       : daysBetween(c.startDate, c.cycleEndDate!) + 1;
 
   Cycle? getCurrentCycle(UserProfile profile) {
-    for (final c in profile.cycles) {
+    for (final c in profile.cycles!) {
       if (c.isCurrent) return c;
     }
     return null;
@@ -46,7 +73,7 @@ class CycleService {
 
   /// Cycles that have ended
   List<Cycle> getFinishedCycles(UserProfile profile) =>
-      profile.cycles.where((c) => !c.isCurrent).toList();
+      profile.cycles!.where((c) => !c.isCurrent).toList();
 
   // Day of the cycle (use in show cycle history)
   int getDayOfCycle(Cycle c, DateTime today) =>
@@ -76,7 +103,7 @@ class CycleService {
   }
 
   void _addCycle(UserProfile profile, Cycle cycle) {
-    profile.cycles.add(cycle);
+    profile.cycles!.add(cycle);
   }
 
   // Onboarding screen: creates the profile and first cycle.
