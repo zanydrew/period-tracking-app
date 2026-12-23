@@ -31,6 +31,7 @@ class Mainscreen extends StatefulWidget {
 
 class _MainscreenState extends State<Mainscreen> {
   int _selectedIndex = 0;
+  
  
   // Widget _page() {
   //   return switch (_selectedIndex) {
@@ -47,13 +48,21 @@ class _MainscreenState extends State<Mainscreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       extendBody: true,
-      // appBar: MyAppbar(),
-      body: _selectedIndex == 0
-          ?  HomeScreen(cycleService: widget.cycleService  ,  logService: widget.dailylogService , )
-          : ProfileScreen(cycleService: widget.cycleService),
+      appBar: MyAppbar(),
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: [
+          HomeScreen(cycleService: widget.cycleService  ,  logService: widget.dailylogService),
+          ProfileScreen(cycleService: widget.cycleService)
+        ],
+        
+      ),
+      
+          // ?  HomeScreen(cycleService: widget.cycleService  ,  logService: widget.dailylogService , )
+          // : ProfileScreen(cycleService: widget.cycleService),
       bottomNavigationBar: MyNav(
         selectIndex: _selectedIndex,
-        
+
         changeIndex: (newIndex) => setState(() {
           _selectedIndex = newIndex;
         }),
