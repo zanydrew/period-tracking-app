@@ -18,9 +18,15 @@ class CycleHistoryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final endDate = cycle.cycleEndDate;
+    final cycleLength = cycleService.getCycleLength(cycle);
+
     return HistoryCard(
-      title: '${format(cycle.startDate)} - ${format(cycle.cycleEndDate!)}',
-      subtitle: 'Cycle ${cycleService.getCycleLength(cycle)} days',
+      title:
+          '${format(cycle.startDate)} - ${endDate == null ? 'Ongoing' : format(endDate)}',
+      subtitle: cycleLength == null
+          ? 'Cycle in progress'
+          : 'Cycle $cycleLength days',
       badge: 'Period ${cycleService.getPeriodLength(cycle) ?? '-'} days',
     );
   }

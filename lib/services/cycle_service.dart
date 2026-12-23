@@ -1,3 +1,4 @@
+// import 'package:period_tracking_app/data/cycles.dart';
 import 'package:period_tracking_app/models/cycle.dart';
 import 'package:period_tracking_app/models/user_profile.dart';
 import 'package:period_tracking_app/utils/date_utils.dart';
@@ -92,14 +93,20 @@ class CycleService {
   List<Cycle> getCycleHistory(UserProfile profile, HistoryRange range) {
     final dateFilter = historyRange(range);
     final history = <Cycle>[];
-    for (final cycle in profile.cycles) {
-      final inRangeFilter =
-          dateFilter != null && !cycle.startDate.isBefore(dateFilter);
-      if (cycle.cycleEndDate != null && (dateFilter == null || inRangeFilter)) {
+    if(dateFilter!=null){
+       for (final cycle in profile.cycles) {
+      final inRangeFilter =cycle.cycleEndDate != null &&  cycle.startDate.isBefore(dateFilter);
+      if (inRangeFilter) {
         history.add(cycle);
       }
     }
 
+    }else{
+      for(final cycle in profile.cycles){
+        history.add(cycle);
+      }
+    }
+   
     return history;
   }
 
@@ -113,6 +120,7 @@ class CycleService {
     if (range == HistoryRange.last6Months) {
       return DateTime(now.year, now.month - 6, now.day);
     }
+   
     return null;
   }
 
@@ -213,6 +221,7 @@ class CycleService {
       current.periodEndDate = today;
       current.periodEndEstimated = false;
     }
+
     return current;
   }
 

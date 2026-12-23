@@ -18,15 +18,14 @@ class CycleHistoryScreen extends StatefulWidget {
 class _CycleHistoryScreenState extends State<CycleHistoryScreen> {
   HistoryRange range = HistoryRange.all;
 
-  void onRangeChange(HistoryRange? newRange) {
-    setState(() {
-      range = newRange ?? range;
-    });
-  }
+  
 
+
+ 
   void onBack() {
     Navigator.pop(context);
   }
+
 
   Widget filterButton(HistoryRange newRange) {
     return TextButton(
@@ -39,6 +38,12 @@ class _CycleHistoryScreenState extends State<CycleHistoryScreen> {
       ),
       child: Text(newRange.label),
     );
+  }
+ void onRangeChange(HistoryRange? newRange) {
+    setState(() {
+      range = newRange ?? range;
+      print(widget.cycleService.profile?.cycles.length);
+    });
   }
 
   Widget get content {

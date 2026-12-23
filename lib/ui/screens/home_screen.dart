@@ -33,17 +33,17 @@ class _HomeScreenState extends State<HomeScreen> {
   HomeStatus status = HomeStatus.upcoming;
   DailyLog? myLog ;
   
-  late UserProfile? user;
-  late CycleService cycleService;
-  late DailyLogService logService;
+//   late UserProfile? user;
+//   late CycleService cycleService;
+//   late DailyLogService logService;
 
-@override
-  void initState(){
-    super.initState();
-   user = widget.cycleService.profile;
-   cycleService = widget.cycleService;
-   logService = widget.logService;
-  }
+// @override
+//   void initState(){
+//     super.initState();
+//    user = widget.cycleService.profile;
+//    cycleService = widget.cycleService;
+//    logService = widget.logService;
+//   }
   
   final predictService = PredictionService();
 
@@ -53,20 +53,25 @@ class _HomeScreenState extends State<HomeScreen> {
 
 
 
-  void toHistory() => _open( CycleHistoryScreen( cycleService: cycleService,));
+  void toHistory() => _open( CycleHistoryScreen( cycleService: widget.cycleService,));
   // void toAnalysis() => _open(const CycleAnalysisScreen());
   Future<void> toDailyLog() async {
+    UserProfile? user = widget.cycleService.profile;
+
+
     final  log = await Navigator.push<DailyLog>(context,MaterialPageRoute(
         builder: (_) => const TodayLogsScreen(),
       ),
     );
     if (!mounted || log == null) return;
 
-    logService.addLog(user!, flow: log.flow, bloodColor: log.bloodColor, cramps: log.cramps, moods: log.moods, bodySymptoms: log.bodySymptoms);
+    widget.logService.addLog(user!, flow: log.flow, bloodColor: log.bloodColor, cramps: log.cramps, moods: log.moods, bodySymptoms: log.bodySymptoms);
     setState(() => myLog = log);
   }
 
   int getPeriodCount(){
+        UserProfile? user = widget.cycleService.profile;
+
     Cycle? current = widget.cycleService.getCurrentCycle(user);
     DateTime today = DateTime.now();
     int? number = widget.cycleService.getDayOfPeriod( current!, today);
@@ -106,6 +111,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _header() => Container(
+
     padding: EdgeInsets.fromLTRB(20, MediaQuery.paddingOf(context).top + 16, 20, 28),
     decoration: const BoxDecoration(
       color: blush,
@@ -129,7 +135,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   height: 96,
                   child: Align(
                     alignment: const Alignment(-0.7, 0.4),
-                    child: Text('Hey, ${user!.name}', style: ts(19)),
+                    child: Text('Hey, ${widget.cycleService.profile?.name}', style: ts(19)),
                   ),
                 ),
                 _banner(),
@@ -145,6 +151,8 @@ class _HomeScreenState extends State<HomeScreen> {
  
 
 DateTime getNextDate(){
+  UserProfile? user = widget.cycleService.profile;
+
   Prediction? predict = predictService.predictNext(user!);
   DateTime date = predict!.predictionStart;
   return date;
@@ -182,16 +190,20 @@ DateTime getNextDate(){
 
   void onPeriodStart(){
     setState(() {
-     cycleService.startPeriod(user!);
+      UserProfile? user = widget.cycleService.profile;
+
+    widget.cycleService.startPeriod(user!);
       status = HomeStatus.ongoing;
     });
   }
 
  void onPeriodEnd(){
     setState(() {
-      cycleService.endPeriod(user!);
+     UserProfile? user = widget.cycleService.profile;
+
+     widget.cycleService.endPeriod(user!);
       status = HomeStatus.upcoming;
-      cycleService.recalculateProfile(user!);
+     widget.cycleService.recalculateProfile(user);
       myLog = null;
     });
   }
