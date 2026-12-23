@@ -135,6 +135,7 @@ class CycleService {
     required DateTime lastPeriodStart,
     required int periodLength,
     required int cycleLength,
+    
   }) {
     final start = dateOnly(lastPeriodStart);
     if (name.trim().isEmpty) {
@@ -152,13 +153,15 @@ class CycleService {
       );
     }
 
+final endDate = dateOnly(start.add(Duration(days: periodLength - 1)));
+
     final profile = UserProfile(
       name: name,
       averageCycleLength: cycleLength,
       averagePeriodLength: periodLength,
       onboardingCompleted: true,
     );
-    _addCycle(profile, Cycle(startDate: start, periodEndEstimated: true));
+    _addCycle(profile, Cycle(startDate: start, periodEndDate: endDate , periodEndEstimated: true));
     return profile;
   }
 

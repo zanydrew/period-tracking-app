@@ -14,9 +14,9 @@ class NameScreen extends StatefulWidget {
 
 class _NameScreenState extends State<NameScreen> {
   final _nameController = TextEditingController();
-
+  
   String name = "";
-  bool get isNameValid => name.isNotEmpty;
+  bool get isNameValid => name.isNotEmpty ;
 
   // String get messageText => isNameValid ? "" : "Please Enter Your Name";
 
