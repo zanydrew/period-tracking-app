@@ -17,7 +17,6 @@ import '../../models/daily_log.dart';
 enum HomeStatus { upcoming, ongoing, late }
 
 class HomeScreen extends StatefulWidget {
-  // Optional for now, so `const HomeScreen()` still works in mainScreen.
   final CycleService cycleService;
   final DailyLogService logService;
 
@@ -28,7 +27,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // Sample values. Replace these with your own state.
   
   HomeStatus status = HomeStatus.upcoming;
   DailyLog? myLog ;
@@ -122,7 +120,6 @@ class _HomeScreenState extends State<HomeScreen> {
        
         Stack(
           children: [
-            // Drawn first so the banner overlaps the mascot.
             Positioned(
               right: 0,
               top: 12,
@@ -216,7 +213,7 @@ DateTime getNextDate(){
         Text(status == HomeStatus.ongoing ? 'Period Ends' : 'Period Starts', style: ts(15)),
         const Spacer(),
         FilledButton(
-          onPressed: status == HomeStatus.upcoming ? onPeriodStart : onPeriodEnd , // your start / end period logic
+          onPressed: status == HomeStatus.upcoming ? onPeriodStart : onPeriodEnd ,
           style: FilledButton.styleFrom(
             backgroundColor: rose,
             minimumSize: const Size(68, 30),

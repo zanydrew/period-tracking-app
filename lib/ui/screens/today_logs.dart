@@ -138,7 +138,6 @@ void onBack(){
      ),
     );
 
-  /// [items] must be in the same order as the enum [values].
   Widget _section(
     String title,
     List values,
