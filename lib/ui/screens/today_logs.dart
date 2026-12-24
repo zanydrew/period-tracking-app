@@ -24,7 +24,6 @@ class _TodayLogsScreenState extends State<TodayLogsScreen> {
   final Set<Mood> _moods = {};
   final Set<BodySymptom> _symptoms = {};
 
-  // No initState() needed!
 
 
 void onSave (BuildContext context){
@@ -70,7 +69,6 @@ void onBack(){
             shape: const CircleBorder(
               side: BorderSide(color: AppColors.textDark),
             ),
-            // side: const BorderSide(color: Color(0xff4F1D29)),
           ),
         ),
       ),

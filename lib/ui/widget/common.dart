@@ -47,31 +47,31 @@ class OutlinedCard extends StatelessWidget {
   );
 }
 
-class FilterChips extends StatelessWidget {
-  final List<String> labels;
-  final int selected;
-  final ValueChanged<int>? onSelected;
-  const FilterChips({super.key, required this.labels, this.selected = 0, this.onSelected});
+// class FilterChips extends StatelessWidget {
+//   final List<String> labels;
+//   final int selected;
+//   final ValueChanged<int>? onSelected;
+//   const FilterChips({super.key, required this.labels, this.selected = 0, this.onSelected});
 
-  @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: 8,
-    children: [
-      for (var i = 0; i < labels.length; i++)
-        GestureDetector(
-          onTap: () => onSelected?.call(i),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            decoration: BoxDecoration(
-              color: i == selected ? rose : const Color(0xFFEDEDED),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Text(labels[i], style: ts(12, i == selected ? Colors.white : AppColors.textDark)),
-          ),
-        ),
-    ],
-  );
-}
+//   @override
+//   Widget build(BuildContext context) => Wrap(
+//     spacing: 8,
+//     children: [
+//       for (var i = 0; i < labels.length; i++)
+//         GestureDetector(
+//           onTap: () => onSelected?.call(i),
+//           child: Container(
+//             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+//             decoration: BoxDecoration(
+//               color: i == selected ? rose : const Color(0xFFEDEDED),
+//               borderRadius: BorderRadius.circular(20),
+//             ),
+//             child: Text(labels[i], style: ts(12, i == selected ? Colors.white : AppColors.textDark)),
+//           ),
+//         ),
+//     ],
+//   );
+// }
 
 class AssetIcon extends StatelessWidget {
   final String asset;
