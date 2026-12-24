@@ -24,7 +24,6 @@ class _TodayLogsScreenState extends State<TodayLogsScreen> {
   final Set<Mood> _moods = {};
   final Set<BodySymptom> _symptoms = {};
 
-  // No initState() needed!
 
 
 void onSave (BuildContext context){
@@ -140,7 +139,6 @@ void onBack(){
      ),
     );
 
-  /// [items] must be in the same order as the enum [values].
   Widget _section(
     String title,
     List values,
