@@ -1,10 +1,21 @@
+// import 'package:period_tracking_app/data/cycles.dart';
 import 'package:period_tracking_app/models/cycle.dart';
 import 'package:period_tracking_app/models/user_profile.dart';
 import 'package:period_tracking_app/utils/date_utils.dart';
 
+enum HistoryRange {
+  all('All'),
+  last3Months('Last 3 months'),
+  last6Months('Last 6 months');
+
+  final String label;
+
+  const HistoryRange(this.label);
+}
+
 class CycleService {
-  final DateTime _now = DateTime.now();
-  DateTime get _today => dateOnly(_now);
+  UserProfile? profile;
+  final DateTime _today = dateOnly(DateTime.now());
 
   static const int maxPeriodDays = 7;
 
@@ -37,8 +48,8 @@ class CycleService {
       ? null
       : daysBetween(c.startDate, c.cycleEndDate!) + 1;
 
-  Cycle? getCurrentCycle(UserProfile profile) {
-    for (final c in profile.cycles) {
+  Cycle? getCurrentCycle(UserProfile? profile) {
+    for (final c in profile!.cycles) {
       if (c.isCurrent) return c;
     }
     return null;
@@ -79,6 +90,40 @@ class CycleService {
     profile.cycles.add(cycle);
   }
 
+  List<Cycle> getCycleHistory(UserProfile profile, HistoryRange range) {
+    final dateFilter = historyRange(range);
+    final history = <Cycle>[];
+    if(dateFilter!=null){
+       for (final cycle in profile.cycles) {
+      final inRangeFilter =cycle.cycleEndDate != null &&  cycle.startDate.isBefore(dateFilter);
+      if (inRangeFilter) {
+        history.add(cycle);
+      }
+    }
+
+    }else{
+      for(final cycle in profile.cycles){
+        history.add(cycle);
+      }
+    }
+   
+    return history;
+  }
+
+  // the filter range
+  // if null = all
+  DateTime? historyRange(HistoryRange range) {
+    final now = _today;
+    if (range == HistoryRange.last3Months) {
+      return DateTime(now.year, now.month - 3, now.day);
+    }
+    if (range == HistoryRange.last6Months) {
+      return DateTime(now.year, now.month - 6, now.day);
+    }
+   
+    return null;
+  }
+
   // Onboarding screen: creates the profile and first cycle.
   /// Preconditions:
   /// - name not empty
@@ -90,6 +135,7 @@ class CycleService {
     required DateTime lastPeriodStart,
     required int periodLength,
     required int cycleLength,
+    
   }) {
     final start = dateOnly(lastPeriodStart);
     if (name.trim().isEmpty) {
@@ -107,13 +153,15 @@ class CycleService {
       );
     }
 
+final endDate = dateOnly(start.add(Duration(days: periodLength - 1)));
+
     final profile = UserProfile(
-      name: name.trim(),
+      name: name,
       averageCycleLength: cycleLength,
       averagePeriodLength: periodLength,
       onboardingCompleted: true,
     );
-    _addCycle(profile, Cycle(startDate: start, periodEndEstimated: true));
+    _addCycle(profile, Cycle(startDate: start, periodEndDate: endDate , periodEndEstimated: true));
     return profile;
   }
 
@@ -154,7 +202,7 @@ class CycleService {
   // - a current cycle exists
   // - date (default today) not in the future and not before the period started.
   Cycle endPeriod(UserProfile profile) {
-    final today = dateOnly(_now);
+    final today = _today;
     final current = getCurrentCycle(profile);
     if (current == null) {
       throw Exception('There is no cycle in progress.');
@@ -176,6 +224,7 @@ class CycleService {
       current.periodEndDate = today;
       current.periodEndEstimated = false;
     }
+
     return current;
   }
 
@@ -202,8 +251,6 @@ class CycleService {
       profile.averagePeriodLength = calculateAverage(periodLengths);
     }
   }
-
-  // helper function
 
   int calculateAverage(List<int> values) =>
       (values.reduce((a, b) => a + b) / values.length).round();

@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   uuid: ^4.0.0
+  intl: ^0.20.2
   cupertino_icons: ^2.0.0
   material_ui: ^1.11.1
   flutter_svg: ^2.5.1
@@ -27,7 +28,14 @@ flutter:
     - assets/
     - assets/logo.svg
     - assets/animation/
+    - assets/menstrualLogs/
+    - assets/menstrualLogs/bloodColor/
+    - assets/menstrualLogs/bloodFlow/
+    - assets/menstrualLogs/body/
+    - assets/menstrualLogs/menstrualCramps/
+    - assets/menstrualLogs/mood/
     - assets/appBarBg.svg
+    - assets/arrow_left.svg
   fonts:
     - family: VarelaRound
       fonts:

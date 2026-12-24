@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import '../theme/theme.dart';
 
@@ -16,8 +16,8 @@ String logo = "assets/logo.svg";
 String pullUp = "assets/pullUp.svg";
 
 class WelcomeScreen extends StatelessWidget {
-  final String title;
-  const WelcomeScreen({super.key, required this.title});
+  final bool isPullup;
+  const WelcomeScreen({super.key, this.isPullup = true});
 
   @override
   Widget build(BuildContext context) {
@@ -37,9 +37,9 @@ class WelcomeScreen extends StatelessWidget {
               Text("Welcome to"),
               SvgPicture.asset(logo),
               //logo charector
-              Text(title),
+              Text("Your Sweetest Cycle Companion"),
               SizedBox(height: 60),
-              SvgPicture.asset(pullUp, height: 30, width: 10),
+              if (isPullup) SvgPicture.asset(pullUp, height: 30, width: 10),
             ],
           ),
         ),
